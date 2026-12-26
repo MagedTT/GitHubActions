@@ -10,9 +10,19 @@ on:
           - staging
           - production
 
+      secondInput:
+        description: "Choose second Input"
+        required: true
+        default: "First Choice"
+        type: choice
+        options:
+          - "First Choice"
+          - "Second Choice"
+          - "Third Choice"
+
 jobs:
   dploy:
     runs-on: ubuntu-latest
     steps:
       - name: Deploy application
-        run: echo "Deploying the application"
+        run: echo "Deploying the application to ${{ inputs.environment }}"
