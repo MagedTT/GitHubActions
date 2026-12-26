@@ -25,4 +25,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Deploy application
-        run: echo "Deploying the application to ${{ inputs.environment }}"
+        run: |
+          echo "Deploying the application to ${{ inputs.environment }}"
+          echo "You choosed ${{ inputs.secondInput }}"
