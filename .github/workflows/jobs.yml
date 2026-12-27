@@ -3,28 +3,13 @@ on:
 
 jobs:
   job_1:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node_version: [14.x, 15.x, 16.x]
+    runs-on: ${{ matrix.os }}
     steps:
-      - name: Print Job_1 message
-        run: echo "Job ${{ github.job }}"
-
-  job_2:
-    runs-on: ubuntu-latest
-    needs: job_1
-    steps:
-      - name: Print Job_2 message
-        run: echo "Job ${{ github.job }}"
-
-  job_3:
-    runs-on: ubuntu-latest
-    needs: job_1
-    steps:
-      - name: Print Job_3 message
-        run: echo "Job ${{ github.job }}"
-
-  job_4:
-    runs-on: ubuntu-latest
-    needs: [job_2, job_3]
-    steps:
-      - name: Print Job_4 Message
-        run: echo "Job ${{ github.job }}"
+      - uses: actions/setup-node@v3.6.0
+        with:
+          node-version: ${{ matrix.node_version }}
