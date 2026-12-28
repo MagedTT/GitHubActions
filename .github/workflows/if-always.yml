@@ -23,7 +23,7 @@ jobs:
   Proudction:
     runs-on: ubuntu-latest
 
-    if: inputs.environment == 'Production'
+    if: always() || inputs.environment == 'Production'
 
     steps:
       - name: Production
