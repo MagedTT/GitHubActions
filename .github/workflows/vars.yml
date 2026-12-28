@@ -9,3 +9,9 @@ jobs:
         run: |
           echo "Azure Web App Name: ${{ vars.AZURE_WEBAPP_NAME }}"
           echo "Resource Group Name: ${{ vars.RESOURCE_GROUP_NAME }}"
+      - name: Print Other GitHub variables
+        run: |
+            echo "Actor: ${{ github.actor }}"
+            echo "Repository: ${{ github.repository }}"
+            echo "Repository Owner ID: ${{ github.repository_owner_id }}"
+            echo "Repository Owner: ${{ github.repository_owner }}"
