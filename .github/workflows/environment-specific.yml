@@ -1,0 +1,30 @@
+on:
+  workflow_dispatch:
+
+jobs:
+  Development:
+    runs-on: ubuntu-latest
+
+    environment: Development
+
+    steps:
+      - name: Print Environment Variable
+        run: "echo ====> ${{ vars.SomeKey }}"
+
+  Production:
+    runs-on: ubuntu-latest
+
+    environment: Production
+
+    steps:
+      - name: Print Environment Variable
+        run: "echo ====> ${{ vars.SomeKey }}"
+
+  Staging:
+    runs-on: ubuntu-latest
+
+    environment: Staging
+
+    steps:
+      - name: Print Environment Variable
+        run: "echo ===> ${{ vars.SomeKey }}"
