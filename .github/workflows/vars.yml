@@ -15,3 +15,5 @@ jobs:
             echo "Repository: ${{ github.repository }}"
             echo "Repository Owner ID: ${{ github.repository_owner_id }}"
             echo "Repository Owner: ${{ github.repository_owner }}"
+            echo "Runner OS: ${{ runner.os }}"
+            echo "GitHub Ref: ${{ github.ref }}"
