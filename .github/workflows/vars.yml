@@ -1,0 +1,11 @@
+on:
+  workflow_dispatch:
+
+jobs:
+  job-1:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print environemnt Variables
+        run: |
+          echo "Azure Web App Name: ${{ vars.AZURE_WEBAPP_NAME }}"
+          echo "Resource Group Name: ${{ vars.RESOURCE_GROUP_NAME }}"
