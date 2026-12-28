@@ -1,0 +1,32 @@
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Choose Env"
+        required: true
+        default: Staging
+        type: choice
+        options:
+          - Staging
+          - Production
+
+jobs:
+  Staging:
+    runs-on: ubuntu-latest
+
+    if: inputs.environment == 'Staging'
+
+    steps:
+      - name: Staging
+        run: "echo Deploying to: ${{ inputs.environment }}"
+
+  Proudction:
+    runs-on: ubuntu-latest
+
+    if: inputs.environment == 'Production'
+
+    steps:
+      - name: Production
+        run: "echo Deploying to: ${{ inputs.environment }}"
+
+    
